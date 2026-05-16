@@ -62,11 +62,11 @@ The `openai.createChatCompletion()` function is an essential part of the OpenAI 
 
 ```javascript
 const completion = await openai.createChatCompletion({
-  model: "gpt-3.5-turbo-0613",
+  model: "gpt-4o-mini",
   messages: messages,
   functions: functions,
   temperature: 0,
-  max_tokens: 510,
+  max_tokens: 2000,
   top_p: 0,
 });
 ```

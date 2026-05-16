@@ -1,8 +1,9 @@
 // file: /components/SubmitButton.js
-const SubmitButton = ({ onClick }) => {
+
+const SubmitButton = () => {
   return (
-    <button type="submit" className="submit-button" onClick={onClick}>
-      Submit
+    <button type="submit" className="submit-button">
+      Generate Email
     </button>
   );
 };

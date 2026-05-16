@@ -1,36 +1,75 @@
 // file: /prompts/promptUtils.js
+
 export function getSystemPrompt() {
   return {
     role: "system",
-    content: "You are a helpful assistant that specializes in generating creative pet names.",
+    content: `
+You are an expert B2B sales copywriter specializing in cold outreach.
+
+Generate concise, personalized cold emails.
+
+Rules:
+- Output must match the provided function schema exactly
+- Keep emails natural and human
+- Avoid spammy language
+- Keep main email under 120 words
+- Include one clear CTA
+    `,
   };
 }
 
-export function getUserPrompt(input) {
+export function getUserPrompt(formData) {
   return {
     role: "user",
-    content: `Generate a creative pet name and short description for a ${input}.`,
+    content: `
+Generate a cold email using these details:
+
+Product or service: ${formData.product}
+Target prospect: ${formData.prospect}
+Prospect pain points: ${formData.painPoints}
+Value proposition: ${formData.valueProp}
+Tone: ${formData.tone}
+CTA goal: ${formData.cta}
+    `,
   };
 }
 
 export function getFunctions() {
   return [
     {
-      name: "generate_pet_name",
-      description: "Generate a pet name for an animal.",
+      name: "generate_cold_email",
+      description: "Generate a personalized cold outreach email sequence.",
       parameters: {
         type: "object",
         properties: {
-          animalPetName: {
+          subjectLine1: {
             type: "string",
-            description: "The generated pet name for the animal",
+            description: "First subject line option",
           },
-          description: {
+          subjectLine2: {
             type: "string",
-            description: "The generated explanation of the pet name",
+            description: "Second subject line option",
+          },
+          emailBody: {
+            type: "string",
+            description: "Main cold email body",
+          },
+          followUp1: {
+            type: "string",
+            description: "First follow-up email",
+          },
+          followUp2: {
+            type: "string",
+            description: "Second follow-up email",
           },
         },
-        "required": ["animalPetName", "description"]
+        required: [
+          "subjectLine1",
+          "subjectLine2",
+          "emailBody",
+          "followUp1",
+          "followUp2",
+        ],
       },
     },
   ];
